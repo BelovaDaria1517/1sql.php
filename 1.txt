@@ -162,10 +162,11 @@ LEFT JOIN user_roles ur ON u.id = ur.user_id
 WHERE ur.role_id IS NULL;
 
 30. Найти товары, которых нет на складах.
-SELECT p.id, p.name
+SELECT p.*
 FROM products p
 LEFT JOIN stocks s ON p.id = s.product_id
-WHERE s.id IS NULL OR s.quantity <= 0;
+GROUP BY p.id
+HAVING SUM(COALESCE(s.quantity, 0)) = 0;
 
 31. Найти товары дороже средней цены по магазину.
 SELECT id, name, price
